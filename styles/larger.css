@@ -117,3 +117,45 @@
         grid-template-columns: repeat(3, 1fr);
     }
 }
+
+
+/* DISCOVER PAGE - MEDIUM SCREENS */
+
+@media screen and (min-width: 641px) {
+
+    .discover-grid {
+        grid-template-columns: repeat(2, 1fr);
+
+        grid-template-areas:
+            "one one"
+            "two three"
+            "four three"
+            "five six"
+            "seven eight";
+    }
+
+}
+
+/* DISCOVER PAGE - LARGE SCREENS */
+
+@media screen and (min-width: 1025px) {
+
+    .discover-grid {
+        grid-template-columns: repeat(4, 1fr);
+
+        grid-template-areas:
+            "one one two three"
+            "four five two six"
+            "four seven eight eight";
+    }
+
+    .discover-card img {
+        transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .discover-card img:hover {
+        transform: scale(1.04);
+        filter: brightness(0.8);
+    }
+
+}
