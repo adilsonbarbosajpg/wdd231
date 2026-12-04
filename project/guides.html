@@ -5,14 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Read FPS gaming tips and share your favorite game.">
+    <meta name="description" content="Learn practical FPS gaming tips about performance, mouse sensitivity, and deliberate practice, then share your favorite game.">
     <meta name="author" content="Adilson Barbosa">
 
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gaming Zone">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://adilsonbarbosajpg.github.io/wdd231/project/guides.html">
+    <meta property="og:image" content="https://adilsonbarbosajpg.github.io/wdd231/project/images/favicon.svg">
     <meta property="og:title" content="Gaming Zone | Guides">
     <meta property="og:description" content="Learn simple tips to improve your FPS gaming experience.">
 
-    <title>Gaming Zone | Guides</title>
+    <title>Gaming Zone | FPS Gaming Guides</title>
 
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
@@ -26,10 +30,12 @@
 </head>
 
 <body>
+
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header>
         <div class="header-inner">
+
             <a class="site-name" href="index.html">
                 Gaming <span>Zone</span>
             </a>
@@ -43,78 +49,122 @@
 
             <nav id="primary-navigation" aria-label="Main navigation">
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="games.html">Games</a></li>
-                    <li><a href="guides.html" aria-current="page">Guides</a></li>
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+                    <li>
+                        <a href="games.html">Games</a>
+                    </li>
+                    <li>
+                        <a href="guides.html" aria-current="page">Guides</a>
+                    </li>
                 </ul>
             </nav>
+
         </div>
     </header>
 
     <main id="main-content">
+
         <h1>FPS Guides</h1>
 
         <section>
+
             <h2>Improve Your Performance</h2>
 
-            <article class="card">
-                <h3>Keep Your Settings Consistent</h3>
-                <p>
-                    Choose settings that feel comfortable and avoid changing
-                    several options at once. Test one change at a time.
-                </p>
-            </article>
+            <div class="card-grid">
 
-            <article class="card">
-                <h3>Find a Comfortable Sensitivity</h3>
-                <p>
-                    Start with a sensitivity that lets you turn comfortably.
-                    Practice and make small adjustments when needed.
-                </p>
-            </article>
+                <article class="card">
 
-            <article class="card">
-                <h3>Practice with a Purpose</h3>
-                <p>
-                    Use short practice sessions to work on one skill,
-                    such as tracking, crosshair placement, or recoil control.
-                </p>
-            </article>
+                    <h3>Keep Your Settings Consistent</h3>
+
+                    <p>
+                        Choose settings that feel comfortable and avoid changing
+                        several options at once. Test one change at a time.
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Find a Comfortable Sensitivity</h3>
+
+                    <p>
+                        Start with a sensitivity that lets you turn comfortably.
+                        Practice and make small adjustments when needed.
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Practice with a Purpose</h3>
+
+                    <p>
+                        Use short practice sessions to work on one skill,
+                        such as tracking, crosshair placement, or recoil control.
+                    </p>
+
+                </article>
+
+            </div>
+
         </section>
 
         <section>
+
             <h2>Share Your Favorite Game</h2>
 
             <p>Complete this form to share your favorite game.</p>
 
             <form action="thankyou.html" method="get">
+
                 <div>
                     <label for="name">Your name</label>
-                    <input id="name" name="name"
-                        type="text" autocomplete="name" required>
+                    <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        autocomplete="name"
+                        required>
                 </div>
 
                 <div>
                     <label for="email">Email address</label>
-                    <input id="email" name="email"
-                        type="email" autocomplete="email" required>
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required>
                 </div>
 
                 <div>
                     <label for="game">Favorite game</label>
-                    <input id="game" name="game"
-                        type="text" required>
+                    <input
+                        id="game"
+                        name="game"
+                        type="text"
+                        required>
                 </div>
 
                 <button type="submit">Submit</button>
+
             </form>
+
         </section>
+
     </main>
 
     <footer>
+
         <p>&copy; 2026 Gaming Zone | Adilson Barbosa</p>
-        <p><a href="attributions.html">Attributions</a></p>
-        <p>Project demonstration video: Add your public video link here after recording.</p>
+
+        <p>
+            <a href="attributions.html">Attributions</a>
+        </p>
+
     </footer>
+
 </body>
 </html>

@@ -1,6 +1,8 @@
 
+// GAMING ZONE - GAMES JAVASCRIPT
 import "./main.js";
 
+// Select HTML elements
 const gamesContainer = document.querySelector("#games-list");
 const statusMessage = document.querySelector("#games-status");
 
@@ -18,99 +20,178 @@ let allGames = [];
 
 const STORAGE_KEY = "gaming-zone-favorites";
 
-// Get saved favorites from Local Storage.
+// Get saved favorites from Local Storage
 function getFavorites() {
+
     try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+        const saved = JSON.parse(
+            localStorage.getItem(STORAGE_KEY)
+        );
+
+        return Array.isArray(saved) ? saved : [];
+
     } catch (error) {
+
+        console.error("Could not read favorites:", error);
         return [];
+
     }
+
 }
 
-// Save favorites in Local Storage.
+// Save favorites in Local Storage
 function saveFavorites(favorites) {
-    localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(favorites)
-    );
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(favorites)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Could not save favorites:", error);
+        return false;
+
+    }
+
 }
 
-// Generate the game cards.
+// Create information paragraphs
+function createInfo(label, value) {
+
+    const paragraph = document.createElement("p");
+    const strong = document.createElement("strong");
+
+    strong.textContent = `${label}: `;
+
+    paragraph.append(
+        strong,
+        document.createTextNode(String(value))
+    );
+
+    return paragraph;
+
+}
+
+// Generate game cards dynamically
 function renderGames(games) {
+
     gamesContainer.innerHTML = "";
 
     if (games.length === 0) {
+
         gamesContainer.textContent =
             "No games match your filters.";
+
         return;
+
     }
 
     const favorites = getFavorites();
 
     games.forEach((game) => {
+
         const isFavorite = favorites.includes(game.id);
 
         const article = document.createElement("article");
+
         article.className = "card";
 
-        article.innerHTML = `
-            <h3>${game.name}</h3>
+        const title = document.createElement("h3");
 
-            <p><strong>Genre:</strong> ${game.genre}</p>
+        title.textContent = game.name;
 
-            <p><strong>Platform:</strong> ${game.platform}</p>
+        const detailsButton = document.createElement("button");
 
-            <p><strong>Type:</strong> ${game.rating}</p>
+        detailsButton.type = "button";
+        detailsButton.className = "details-button";
+        detailsButton.textContent = "Details";
 
-            <div class="card-actions">
-                <button type="button" class="details-button">
-                    Details
-                </button>
+        const favoriteButton = document.createElement("button");
 
-                <button type="button"
-                    class="favorite-button button-secondary">
-                    ${isFavorite ? "Remove favorite" : "Add favorite"}
-                </button>
-            </div>
-        `;
+        favoriteButton.type = "button";
+        favoriteButton.className =
+            "favorite-button button-secondary";
 
-        // Open the modal.
-        article.querySelector(".details-button")
-            .addEventListener("click", () => {
-                dialogTitle.textContent = game.name;
+        favoriteButton.textContent = isFavorite
+            ? "Remove favorite"
+            : "Add favorite";
 
-                dialogDescription.textContent =
-                    game.description;
+        favoriteButton.setAttribute(
+            "aria-pressed",
+            String(isFavorite)
+        );
 
-                dialogDetails.textContent =
-                    `${game.genre} | ${game.platform} | ${game.rating}`;
+        // Display four game properties
+        article.append(
+            title,
+            createInfo("Genre", game.genre),
+            createInfo("Platform", game.platform),
+            createInfo("Type", game.rating)
+        );
 
-                gameDialog.showModal();
-            });
+        const actions = document.createElement("div");
 
-        // Add or remove favorites.
-        article.querySelector(".favorite-button")
-            .addEventListener("click", () => {
-                const currentFavorites = getFavorites();
+        actions.className = "card-actions";
 
-                const updatedFavorites =
-                    currentFavorites.includes(game.id)
-                        ? currentFavorites.filter(
-                            (id) => id !== game.id
-                        )
-                        : [...currentFavorites, game.id];
+        actions.append(detailsButton, favoriteButton);
 
-                saveFavorites(updatedFavorites);
+        article.append(actions);
 
-                applyFilters();
-            });
+        // Open the game modal
+        detailsButton.addEventListener("click", () => {
+
+            dialogTitle.textContent = game.name;
+
+            dialogDescription.textContent =
+                game.description;
+
+            dialogDetails.textContent =
+                `${game.genre} | ${game.platform} | ${game.rating}`;
+
+            gameDialog.showModal();
+
+        });
+
+        // Add or remove favorites
+        favoriteButton.addEventListener("click", () => {
+
+            const currentFavorites = getFavorites();
+
+            const updatedFavorites =
+                currentFavorites.includes(game.id)
+                    ? currentFavorites.filter(
+                        (id) => id !== game.id
+                    )
+                    : [...currentFavorites, game.id];
+
+            const saved = saveFavorites(updatedFavorites);
+
+            applyFilters();
+
+            if (!saved) {
+
+                statusMessage.textContent =
+                    "Favorites could not be saved in this browser.";
+
+            }
+
+        });
 
         gamesContainer.append(article);
+
     });
+
 }
 
-// Apply search and filters.
+// Apply search and filters
 function applyFilters() {
+
     const searchTerm =
         searchInput.value.trim().toLowerCase();
 
@@ -119,6 +200,7 @@ function applyFilters() {
     const favoriteIds = getFavorites();
 
     const filteredGames = allGames.filter((game) => {
+
         const matchesSearch =
             game.name.toLowerCase().includes(searchTerm);
 
@@ -133,54 +215,89 @@ function applyFilters() {
         return matchesSearch &&
             matchesGenre &&
             matchesFavorites;
+
     });
 
     renderGames(filteredGames);
 
     statusMessage.textContent =
         `Showing ${filteredGames.length} of ${allGames.length} games.`;
+
 }
 
-// Fetch the JSON data.
+// Fetch JSON data
 async function loadGames() {
+
     try {
+
         statusMessage.textContent = "Loading games...";
 
         const response = await fetch("games.json");
 
         if (!response.ok) {
+
             throw new Error(
                 `Request failed: ${response.status}`
             );
+
         }
 
-        allGames = await response.json();
+        const data = await response.json();
 
-        // Generate genre options from the data.
+        if (!Array.isArray(data)) {
+
+            throw new Error("Invalid game data.");
+
+        }
+
+        allGames = data.filter((game) =>
+            game &&
+            typeof game.id === "number" &&
+            typeof game.name === "string" &&
+            typeof game.genre === "string" &&
+            typeof game.platform === "string" &&
+            typeof game.rating === "string" &&
+            typeof game.description === "string"
+        );
+
+        if (allGames.length === 0) {
+
+            throw new Error("No valid games were found.");
+
+        }
+
+        // Generate genre options from JSON data
         const genres = [
-            ...new Set(allGames.map((game) => game.genre))
+            ...new Set(
+                allGames.map((game) => game.genre)
+            )
         ];
 
         genres.forEach((genre) => {
+
             const option = document.createElement("option");
 
             option.value = genre;
             option.textContent = genre;
 
             genreSelect.append(option);
+
         });
 
         applyFilters();
 
     } catch (error) {
+
         statusMessage.textContent =
             "Games could not be loaded. Please try again later.";
 
         console.error("Error loading games:", error);
+
     }
+
 }
 
-// Event listeners.
+// Event listeners
 searchInput.addEventListener("input", applyFilters);
 
 genreSelect.addEventListener("change", applyFilters);
@@ -188,8 +305,10 @@ genreSelect.addEventListener("change", applyFilters);
 favoritesOnly.addEventListener("change", applyFilters);
 
 closeDialog.addEventListener("click", () => {
+
     gameDialog.close();
+
 });
 
-// Start the application.
+// Start the application
 loadGames();
