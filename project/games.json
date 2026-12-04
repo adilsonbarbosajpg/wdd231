@@ -1,0 +1,123 @@
+
+[
+    {
+        "id": 1,
+        "name": "Counter-Strike 2",
+        "genre": "Tactical FPS",
+        "platform": "PC",
+        "rating": "Competitive",
+        "description": "A team-based tactical shooter focused on strategy, aim, and teamwork."
+    },
+    {
+        "id": 2,
+        "name": "Valorant",
+        "genre": "Tactical FPS",
+        "platform": "PC",
+        "rating": "Competitive",
+        "description": "A tactical shooter that combines precise gunplay with agent abilities."
+    },
+    {
+        "id": 3,
+        "name": "Apex Legends",
+        "genre": "Battle Royale FPS",
+        "platform": "PC, PlayStation, Xbox",
+        "rating": "Competitive",
+        "description": "A squad-based battle royale with unique legends and fast movement."
+    },
+    {
+        "id": 4,
+        "name": "Call of Duty: Warzone",
+        "genre": "Battle Royale FPS",
+        "platform": "PC, PlayStation, Xbox",
+        "rating": "Competitive",
+        "description": "A large-scale battle royale built around fast-paced combat."
+    },
+    {
+        "id": 5,
+        "name": "Overwatch 2",
+        "genre": "Hero Shooter",
+        "platform": "PC, PlayStation, Xbox, Switch",
+        "rating": "Team-based",
+        "description": "A team-based hero shooter with different roles and abilities."
+    },
+    {
+        "id": 6,
+        "name": "Rainbow Six Siege",
+        "genre": "Tactical FPS",
+        "platform": "PC, PlayStation, Xbox",
+        "rating": "Competitive",
+        "description": "A tactical shooter where planning, gadgets, and teamwork matter."
+    },
+    {
+        "id": 7,
+        "name": "Fortnite",
+        "genre": "Battle Royale",
+        "platform": "PC, PlayStation, Xbox, Switch",
+        "rating": "Competitive",
+        "description": "A battle royale featuring building, creative modes, and frequent updates."
+    },
+    {
+        "id": 8,
+        "name": "PUBG: Battlegrounds",
+        "genre": "Battle Royale",
+        "platform": "PC, PlayStation, Xbox, Mobile",
+        "rating": "Competitive",
+        "description": "A battle royale focused on survival, positioning, and weapon control."
+    },
+    {
+        "id": 9,
+        "name": "Team Fortress 2",
+        "genre": "Team Shooter",
+        "platform": "PC",
+        "rating": "Casual",
+        "description": "A class-based team shooter with objective-focused matches."
+    },
+    {
+        "id": 10,
+        "name": "THE FINALS",
+        "genre": "Arena FPS",
+        "platform": "PC, PlayStation, Xbox",
+        "rating": "Competitive",
+        "description": "A fast arena shooter with destructible environments and team objectives."
+    },
+    {
+        "id": 11,
+        "name": "Halo Infinite",
+        "genre": "Arena FPS",
+        "platform": "PC, Xbox",
+        "rating": "Competitive",
+        "description": "An arena shooter with classic Halo weapons, maps, and modes."
+    },
+    {
+        "id": 12,
+        "name": "DOOM Eternal",
+        "genre": "Single-player FPS",
+        "platform": "PC, PlayStation, Xbox, Switch",
+        "rating": "Action",
+        "description": "A fast single-player shooter built around movement and combat."
+    },
+    {
+        "id": 13,
+        "name": "Battlefield 2042",
+        "genre": "Military FPS",
+        "platform": "PC, PlayStation, Xbox",
+        "rating": "Team-based",
+        "description": "Large-scale battles with vehicles, squads, and changing objectives."
+    },
+    {
+        "id": 14,
+        "name": "XDefiant",
+        "genre": "Arena FPS",
+        "platform": "PC, PlayStation, Xbox",
+        "rating": "Competitive",
+        "description": "A fast-paced arena shooter with faction abilities and objective modes."
+    },
+    {
+        "id": 15,
+        "name": "Destiny 2",
+        "genre": "FPS / MMO",
+        "platform": "PC, PlayStation, Xbox",
+        "rating": "Co-op",
+        "description": "A shared-world shooter with cooperative missions and competitive modes."
+    }
+]
